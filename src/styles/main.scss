@@ -1,0 +1,135 @@
+:root {
+  --paper: #f3efe6;
+  --ink: #211d16;
+  --muted: #7b7466;
+  --line: rgba(33, 29, 22, 0.18);
+  --accent: #b98300;
+  --font-display: 'Unbounded', sans-serif;
+  --font-body: 'Golos Text', sans-serif;
+}
+
+[data-condition='clear-day'] {
+  --accent: #c98a00;
+  --paper: #f5f0e2;
+}
+
+[data-condition='clear-night'] {
+  --accent: #43508f;
+  --paper: #edecea;
+}
+
+[data-condition='partly-day'] {
+  --accent: #bd7f13;
+  --paper: #f4efe4;
+}
+
+[data-condition='partly-night'] {
+  --accent: #4d5787;
+  --paper: #eeedea;
+}
+
+[data-condition='clouds'] {
+  --accent: #6e675a;
+  --paper: #efece5;
+}
+
+[data-condition='drizzle'] {
+  --accent: #4a7699;
+  --paper: #ecedea;
+}
+
+[data-condition='rain'] {
+  --accent: #2f6194;
+  --paper: #eaecea;
+}
+
+[data-condition='thunder'] {
+  --accent: #64509e;
+  --paper: #ebe9e8;
+}
+
+[data-condition='snow'] {
+  --accent: #5b87a6;
+  --paper: #f0f1f0;
+}
+
+[data-condition='mist'] {
+  --accent: #837c6c;
+  --paper: #efede8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  transition: background-color 0.8s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.35s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
